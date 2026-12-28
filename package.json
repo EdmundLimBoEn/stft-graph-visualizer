@@ -1,0 +1,22 @@
+{
+  "name": "inverse-stft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "shots": "node tests/shots.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.19.4"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

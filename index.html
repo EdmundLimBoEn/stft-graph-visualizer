@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Inverse STFT · Sine wave reconstruction</title>
+    <meta name="theme-color" content="#0f1012" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <svg viewBox="0 0 24 18">
+            <path d="M1 8v2m4-6v10m4-13v16m4-12v8m4-10v12m4-8v4" /></svg
+          >Inverse STFT
+        </h1>
+        <strong id="step">4/6</strong>
+        <div id="caption"></div>
+      </header>
+      <section id="plot" aria-label="Partial frequencies over time">
+        <canvas id="graph"></canvas><canvas id="dots"></canvas>
+      </section>
+      <canvas
+        id="wave"
+        aria-label="Original and reconstructed waveform"
+      ></canvas>
+      <section class="math">
+        <div id="formula"></div>
+        <div id="window"></div>
+        <div class="data">
+          <table></table>
+          <i>k = <span id="frame"></span></i>
+        </div>
+        <div id="legend"></div>
+      </section>
+      <footer>
+        <div class="transport">
+          <button id="play" aria-label="Play" disabled>
+            <svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z" /></svg>
+          </button>
+          <div id="pills"></div>
+        </div>
+        <label id="range"
+          ><i>n</i
+          ><input
+            aria-label="Number of sine waves"
+            type="range"
+            id="slider"
+            min="0"
+            max="10"
+            step=".001"
+            value="6"
+          /><output>64</output></label
+        >
+        <div class="tools">
+          <button id="reel" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 01-3 3H3"
+              /></svg
+            >6-Step Reel Mode
+          </button>
+          <button id="load">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5" /></svg
+            >Load Audio
+          </button>
+          <button id="mic" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 11a7 7 0 0014 0m-7 7v4" /></svg
+            >Mic
+          </button>
+        </div>
+        <input
+          type="file"
+          id="file"
+          accept="audio/*,.flac,.m4a,.ogg,.mp3,.wav"
+          hidden
+        />
+        <div id="source" hidden>
+          <button id="demo">Demo</button><span></span
+          ><label
+            >Start
+            <input type="number" id="offset" min="0" step=".1" value="0" />
+            s</label
+          >
+        </div>
+        <button id="monitor" hidden aria-pressed="false">Monitor off</button>
+      </footer>
+    </main>
+    <div id="status" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
