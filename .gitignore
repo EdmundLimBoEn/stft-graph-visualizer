@@ -1,2 +1,11 @@
 node_modules/
 dist/
+refs/
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.webm
+*.aac
+.env*
